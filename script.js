@@ -60,9 +60,9 @@ cells.forEach(cell => {
 });
 
 function handleCellClick(event) {
-    const clickdCell = event.target;
+    const clickedCell = event.target;
 
-    const index = clickdCell.dataset.index;
+    const index = clickedCell.dataset.index;
 
     if (board[index] !== "" || !gameActive) {
         return;
@@ -70,13 +70,13 @@ function handleCellClick(event) {
 
     board[index] = currentPlayer;
 
-    clickdCell.textContent = currentPlayer;
+    clickedCell.textContent = currentPlayer;
 
     checkWinner();
 
     switchPlayer();
 
-    if (vsComputer && currentPlayer === "0" && gameActive) {
+    if (vsComputer && currentPlayer === "O" && gameActive) {
         computerMove();
     }
 }
@@ -138,7 +138,7 @@ function computerMove() {
 
     board[randomIndex] = "O";
 
-    cells[randomIndex].textContent = "0";
+    cells[randomIndex].textContent = "O";
 
     checkWinner();
 
