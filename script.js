@@ -74,6 +74,8 @@ function handleCellClick(event) {
 
     checkWinner();
 
+    if(!gameActive) return;
+
     switchPlayer();
 
     if (vsComputer && currentPlayer === "O" && gameActive) {
@@ -97,14 +99,10 @@ function switchPlayer() {
 function checkWinner() {
     let winner = false;
 
-    winningCombinations.forEach(combination => {
+    winningCombinations.forEach((combination) => {
         const [a, b, c] = combination;
 
-        if (
-            board[a] &&
-            board[a] === board[b] &&
-            board[a] === board[c]
-        ) {
+        if (board[a] && board[a] === board[b] && board[a] === board[c]) {
             winner = true;
         }
     });
@@ -118,7 +116,7 @@ function checkWinner() {
     }
 
     if (!board.includes("")) {
-        statusText.textContent = "It's a Draw!"
+        statusText.textContent = "It's a Draw!";
 
         gameActive = false;
     }
@@ -134,13 +132,16 @@ function computerMove() {
         }
     });
 
-    const randomIndex = emptyCells[Math.floor(Math.random() * emptyCells.length)];
+    const randomIndex =
+        emptyCells[Math.floor(Math.random() * emptyCells.length)];
 
     board[randomIndex] = "O";
 
     cells[randomIndex].textContent = "O";
 
     checkWinner();
+    
+    if (!gameActive) return;
 
     switchPlayer();
 }
