@@ -45,7 +45,7 @@ h1 {
 
 .cell {
     background: #1f1f1f;
-
+    height: 100px;
     display: flex;
     justify-content: center;
     align-items: center;
