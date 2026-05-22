@@ -64,7 +64,7 @@ function handleCellClick(event) {
 
     const index = clickdCell.dataset.index;
 
-    if (board[index] !== " || !gameActive") {
+    if (board[index] !== "" || !gameActive) {
         return;
     }
 
