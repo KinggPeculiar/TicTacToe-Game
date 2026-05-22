@@ -1,7 +1,7 @@
 const twoPlayerBtn = document.getElementById("twoPlayerBtn");
 const computerBtn = document.getElementById("computerBtn");
 
-const cells = document.querySelector(".cell");
+const cells = document.querySelectorAll(".cell");
 const statusText = document.getElementById("status");
 
 const restartBtn = document.getElementById("restartBtn");
@@ -48,18 +48,18 @@ function startGame() {
 
     statusText.textContent = `Player ${currentPlayer}'s Turn`;
 
-    cells.forEach((cell) => {
+    cells.forEach(cell => {
         cell.textContent = "";
     });
 }
 //
 
 // FUNCTION TO HANDLE CELL CLICK LOGIC
-cells.forEach((cell) => {
-    cell.addEventListener("click", handleClick);
+cells.forEach(cell => {
+    cell.addEventListener("click", handleCellClick);
 });
 
-function handleClick(event) {
+function handleCellClick(event) {
     const clickdCell = event.target;
 
     const index = clickdCell.dataset.index;
